@@ -16,6 +16,7 @@ target_include_directories(jcl_blelink PUBLIC include)
 if(WIN32)
     target_link_libraries(jcl_blelink PUBLIC windowsapp)
     if(MSVC)
-        target_compile_options(jcl_blelink PRIVATE /EHsc /permissive- /bigobj)
+        # /Os: C++/WinRT code that mostly waits on the OS; size matters more than speed here
+        target_compile_options(jcl_blelink PRIVATE /EHsc /permissive- /bigobj $<$<CONFIG:Release>:/Os>)
     endif()
 endif()
